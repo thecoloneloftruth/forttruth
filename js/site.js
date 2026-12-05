@@ -3,6 +3,11 @@
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function onScroll() {
+    var journey = document.querySelector(".journey");
+    if (journey) {
+      var past = journey.getBoundingClientRect().bottom <= 8;
+      document.body.classList.toggle("after-film", past);
+    }
     var max = document.documentElement.scrollHeight - window.innerHeight;
     var ratio = max > 0 ? window.scrollY / max : 0;
     if (progress && !reduced) progress.style.transform = "scaleX(" + ratio + ")";
@@ -127,7 +132,7 @@
     })
     .catch(function () {
       if (status) {
-        status.textContent = "The episode index did not load. The catalog remains on Apple Podcasts.";
+        status.textContent = "The episodes are on Apple Podcasts.";
       }
     });
 
