@@ -1,0 +1,8 @@
+IBM Plex Sans
+Copyright 2017 IBM Corp. (https://github.com/IBM/plex)
+
+Used under the SIL Open Font License, Version 1.1.
+The license text is in OFL.txt.
+
+Barlow Condensed was tested for the masthead and was not shipped.
+At display size it read as over-condensed. IBM Plex Sans held a firmer, upright editorial line.
