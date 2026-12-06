@@ -216,7 +216,7 @@ body.on-paper .chapters a:hover, body.on-paper .chapters a[aria-current] { color
 }
 .hero-figure img {
   width: 100%; height: auto;
-  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, .55));
+  /* No CSS filter here: Safari paints this large transparent WebP as a white block under blur/drop-shadow. */
 }
 .hero-caption {
   position: absolute; right: calc(var(--gut) + 2vw); bottom: clamp(28px, 6svh, 64px);
@@ -288,10 +288,10 @@ body.on-paper .chapters a:hover, body.on-paper .chapters a[aria-current] { color
 @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 
 /* Opening sequence: the figure arrives in the light, then the words. */
-.js .hero .hero-figure img { opacity: 0; transform: translateY(4%) scale(1.02); filter: blur(10px) drop-shadow(0 30px 60px rgba(0, 0, 0, .55)); }
+.js .hero .hero-figure img { opacity: 0; transform: translateY(4%) scale(1.02); }
 .js .hero .hero-title .line > span { transform: translateY(105%); }
 .js .hero .hero-kicker, .js .hero .hero-motto, .js .hero .hero-lede, .js .hero .hero-actions, .js .hero .hero-caption { opacity: 0; transform: translateY(14px); }
-.hero.is-open .hero-figure img { opacity: 1; transform: none; filter: blur(0) drop-shadow(0 30px 60px rgba(0, 0, 0, .55)); transition: opacity 1.6s ease, transform 2.2s var(--ease), filter 1.8s ease; }
+.hero.is-open .hero-figure img { opacity: 1; transform: none; transition: opacity 1.8s ease, transform 2.2s var(--ease); }
 .hero.is-open .hero-title .line > span { transform: none; transition: transform 1.2s var(--ease); }
 .hero.is-open .hero-title .line:nth-child(1) > span { transition-delay: .55s; }
 .hero.is-open .hero-title .line:nth-child(2) > span { transition-delay: .68s; }
