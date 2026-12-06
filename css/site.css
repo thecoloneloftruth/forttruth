@@ -207,8 +207,9 @@ body.on-paper .chapters a:hover, body.on-paper .chapters a[aria-current] { color
 
 .hero-figure {
   position: absolute; margin: 0;
-  right: max(-2vw, -40px); bottom: 0;
-  width: min(64vw, calc(97svh * 1.036));
+  --fw: min(62vw, calc(95svh * 1.04));
+  right: 0; bottom: 0;
+  width: var(--fw);
   transform: translate3d(calc(var(--mx) * 8px), calc(var(--p) * -5% + var(--my) * 4px), 0) scale(calc(1 + var(--p) * .07));
   transform-origin: 50% 100%;
   will-change: transform;
@@ -423,7 +424,6 @@ body.on-paper .chapters a:hover, body.on-paper .chapters a[aria-current] { color
   --p: 0; position: relative; z-index: 2;
   background: var(--ivory); color: var(--ink);
   padding: clamp(90px, 11vw, 170px) var(--gut);
-  clip-path: inset(calc((1 - var(--wipe, 1)) * 12%) 0 0 0);
 }
 .book .chapter-mark, .book .chapter-no { color: var(--ink); }
 .book-stage { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; min-height: 70svh; }
@@ -494,7 +494,6 @@ body.on-paper .chapters a:hover, body.on-paper .chapters a[aria-current] { color
   background: var(--ivory-2); color: var(--ink);
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 96px);
   padding: clamp(100px, 12vw, 170px) var(--gut);
-  clip-path: inset(0 calc((1 - var(--wipe, 1)) * 8%) 0 calc((1 - var(--wipe, 1)) * 8%));
 }
 .record .chapter-mark, .record .chapter-no { color: var(--ink); }
 .record-side { position: sticky; top: 100px; align-self: start; }
@@ -597,8 +596,13 @@ body.on-paper .chapters a:hover, body.on-paper .chapters a[aria-current] { color
   .hero { min-height: 560px; }
   .hero-still, .hero-video { object-position: 68% 50%; }
   .hero-figure {
-    right: 50%; width: min(150vw, calc(66svh * 1.036));
-    transform: translate3d(52%, calc(var(--p) * -4%), 0) scale(calc(1 + var(--p) * .06));
+    /* lifted into the gap between the motto and the buttons; capped by that band's height */
+    --fw: min(100vw, calc((100svh - 400px - env(safe-area-inset-bottom)) * 1.04));
+    right: 50%; width: var(--fw);
+    bottom: calc(150px + env(safe-area-inset-bottom));
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+    transform: translate3d(50%, calc(var(--p) * -4%), 0) scale(calc(1 + var(--p) * .06));
   }
   .hero-caption { display: none; }
   .hero-veil {
@@ -673,4 +677,28 @@ body.on-paper .chapters a:hover, body.on-paper .chapters a[aria-current] { color
   .js .credit-ep, .js .credit-meta { max-height: none; opacity: 1; }
   .credit-name { transform: none !important; }
   .close-light { opacity: 1; transform: none; }
+}
+
+/* ==========================================================
+   Card over card: each scene holds when its end reaches the
+   bottom of the screen, and the next one slides over it.
+   ========================================================== */
+.deck-card {
+  position: sticky;
+  top: min(0px, calc(100svh - var(--h, 100svh)));
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -28px 60px rgba(0, 0, 0, .5);
+  transform: scale(calc(1 - var(--cover, 0) * .05));
+  transform-origin: 50% calc(100% - 50svh);
+  overflow: clip;
+}
+.deck-card::after {
+  content: ""; position: absolute; inset: 0; z-index: 20; pointer-events: none;
+  background: #000; border-radius: inherit;
+  opacity: calc(var(--cover, 0) * .55);
+}
+@media (max-width: 760px) { .deck-card { border-radius: 16px 16px 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .deck-card { transform: none !important; }
+  .deck-card::after { opacity: 0 !important; }
 }

@@ -107,6 +107,16 @@
   var sections = chapterLinks.map(function (a) { return document.querySelector(a.getAttribute("href")); });
   var paperSections = [book, record].filter(Boolean);
   var cache = new WeakMap();
+  var closeEl = document.querySelector(".close");
+  var deck = Array.prototype.slice.call(document.querySelectorAll("main > section"));
+  deck.forEach(function (el) { el.classList.add("deck-card"); });
+  function measureDeck() { deck.forEach(function (el) { el.style.setProperty("--h", el.offsetHeight + "px"); }); }
+  measureDeck();
+  window.addEventListener("resize", measureDeck);
+  if ("ResizeObserver" in window) {
+    var deckRO = new ResizeObserver(function () { measureDeck(); kick(); });
+    deck.forEach(function (el) { deckRO.observe(el); });
+  }
   var ticking = false;
   var mx = 0, my = 0, tmx = 0, tmy = 0;
 
@@ -172,12 +182,18 @@
       }
     }
 
-    // on paper: switch the top bar to ink
-    var onPaper = paperSections.some(function (el) {
-      var pr = el.getBoundingClientRect();
-      return pr.top <= 40 && pr.bottom > 40;
+    // card over card: how far the next scene covers this one
+    var topCard = null;
+    deck.forEach(function (el, i) {
+      var r0 = el.getBoundingClientRect();
+      if (r0.top <= 40 && r0.bottom > 40) topCard = el;
+      if (reduced) return;
+      var next = deck[i + 1] || closeEl;
+      if (!next) return;
+      setVar(el, "--cover", clamp01((vh - next.getBoundingClientRect().top) / vh));
     });
-    body.classList.toggle("on-paper", onPaper);
+    // on paper: switch the top bar to ink (only the card on top counts)
+    body.classList.toggle("on-paper", !!topCard && paperSections.indexOf(topCard) !== -1);
 
     // credits roll: the row nearest the reading line is lit
     if (credits.length) {
