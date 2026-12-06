@@ -1,8 +1,14 @@
-IBM Plex Sans
+Source Serif 4
+Copyright 2014-2023 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+
+Public Sans
+Copyright 2015 The Public Sans Project Authors (https://github.com/uswds/public-sans)
+
+IBM Plex Sans (earlier version of this preview)
 Copyright 2017 IBM Corp. (https://github.com/IBM/plex)
 
-Used under the SIL Open Font License, Version 1.1.
-The license text is in OFL.txt.
+Newsreader (earlier version of this preview)
+Copyright 2020 The Newsreader Project Authors (https://github.com/productiontype/Newsreader)
 
-Barlow Condensed was tested for the masthead and was not shipped.
-At display size it read as over-condensed. IBM Plex Sans held a firmer, upright editorial line.
+All used under the SIL Open Font License, Version 1.1.
+The license text is in OFL.txt.

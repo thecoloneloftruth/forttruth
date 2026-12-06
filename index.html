@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#08090B">
   <meta name="robots" content="noindex">
   <meta name="description" content="The Colonel of Truth, the weekly program with Col. Conrad Reynolds. Design Concept — Unofficial Preview.">
@@ -10,266 +10,297 @@
   <meta property="og:title" content="Fort Truth. The Colonel of Truth">
   <meta property="og:description" content="The Colonel of Truth, the weekly program with Col. Conrad Reynolds. Design Concept — Unofficial Preview.">
   <meta property="og:url" content="https://thecoloneloftruth.github.io/forttruth/">
-  <meta property="og:image" content="https://thecoloneloftruth.github.io/forttruth/assets/hero-ending.jpg">
+  <meta property="og:image" content="https://thecoloneloftruth.github.io/forttruth/assets/og.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/conrad-1600.webp" as="image" type="image/webp" media="(min-width: 761px)">
+  <link rel="preload" href="media/conrad-800.webp" as="image" type="image/webp" media="(max-width: 760px)">
   <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <div class="progress" aria-hidden="true"><span id="progress"></span></div>
-  <header class="top">
+
+  <header class="top" id="top-bar">
     <a class="brand" href="#top">Fort Truth</a>
     <nav class="chapters" aria-label="Chapters">
       <a href="#latest">Latest</a>
       <a href="#voice">Voice</a>
-      <a href="#archive">Archive</a>
+      <a href="#book">Duped</a>
       <a href="#conversations">Conversations</a>
+      <a href="#archive">Archive</a>
       <a href="#connect">Connect</a>
     </nav>
   </header>
 
   <main id="content">
-    <section class="journey" id="top" aria-label="Opening">
-      <div class="stage" id="stage">
-        <div class="static-hero">
-          <img src="media/studio.jpg" alt="Col. Conrad Reynolds at the microphone.">
-          <div class="static-copy">
-            <p class="kicker">The Colonel of Truth</p>
-            <h1 class="mast">Fort Truth</h1>
-            <p class="deck">Beyond the Headlines</p>
-            <p class="official">Where lies come to die.</p>
-            <p class="lede">A weekly program with Col. Conrad Reynolds and Will Huff. New episodes every Monday.</p>
-            <div class="actions">
-              <a class="btn btn-primary" href="#latest">Watch Latest Episode</a>
-              <a class="btn" href="#archive">Explore Episodes</a>
-            </div>
-            <p class="meta">23 Nov 2026</p>
-          </div>
-        </div>
-        <div class="scrub" id="scrub">
-          <video id="hero" preload="none" muted playsinline aria-hidden="true" tabindex="-1"></video>
-          <div class="poster" id="poster"></div>
-          <div class="scrim" aria-hidden="true"></div>
-          <svg class="ring" viewBox="0 0 48 48" aria-hidden="true">
-            <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="126"></circle>
-          </svg>
-          <div class="bands">
-            <div class="band band-1" data-a="0" data-b="0.32">
-              <p class="band-kicker">The Colonel of Truth</p>
-              <h1 class="band-title">Fort Truth</h1>
-            </div>
-            <div class="band band-2" data-a="0.26" data-b="0.58">
-              <p class="band-line">Beyond the Headlines</p>
-            </div>
-            <div class="band band-3" data-a="0.52" data-b="0.82">
-              <p class="band-line">Where lies come to die.</p>
-            </div>
-            <div class="band band-4" data-a="0.76" data-b="1">
-              <div class="actions">
-                <a class="btn btn-primary" href="#latest">Watch Latest Episode</a>
-                <a class="btn" href="#archive">Explore Episodes</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="paper" id="latest">
-      <div class="spread">
-        <div>
-          <p class="when"><time datetime="2026-11-24T02:50:30Z">23 Nov 2026</time></p>
-          <h2>Election Security, China's AI Chips &amp; Washington's Inaction</h2>
+    <!-- Scene 1. The living poster. -->
+    <div class="hero-wrap">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-film" aria-hidden="true">
+          <img class="hero-still" src="assets/hero-still.webp" alt="" width="1280" height="720" decoding="async">
+          <video class="hero-video" id="hero-video" muted loop playsinline autoplay preload="auto" poster="assets/hero-still.webp" tabindex="-1" disablepictureinpicture disableremoteplayback>
+            <source src="assets/hero-loop.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="hero-atmos" aria-hidden="true">
+          <span class="atmos-beam"></span>
+          <span class="atmos-dust"></span>
+          <span class="atmos-grain"></span>
+        </div>
+        <figure class="hero-figure">
+          <picture>
+            <source media="(max-width: 760px)" srcset="media/conrad-800.webp">
+            <img src="media/conrad-1600.webp" alt="Col. Conrad Reynolds, host of The Colonel of Truth, smiling at the studio desk." width="1706" height="1647" fetchpriority="high" decoding="async">
+          </picture>
+          <figcaption class="hero-caption">Col. Conrad Reynolds<span>Host</span></figcaption>
+        </figure>
+        <div class="hero-veil" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="hero-kicker">The Colonel of Truth</p>
+          <h1 class="hero-title" id="hero-title"><span class="line"><span>Fort</span></span> <span class="line"><span>Truth</span></span></h1>
+          <p class="hero-motto">Where lies come to die.</p>
+          <p class="hero-lede">A weekly program with Col. Conrad Reynolds and Will Huff. New episodes every Monday.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#latest">Watch Latest Episode</a>
+            <a class="btn btn-quiet" href="#archive">Explore Episodes</a>
+          </div>
+        </div>
+        <button class="film-toggle" id="film-toggle" type="button" aria-pressed="false" hidden>
+          <span class="film-dot" aria-hidden="true"></span><span class="film-label">Pause film</span>
+        </button>
+        <span class="hero-cue" aria-hidden="true"></span>
+      </section>
+    </div>
+
+    <!-- Scene 2. Beyond the headlines. -->
+    <section class="scene latest" id="latest" aria-labelledby="latest-title" data-scene>
+      <div class="chapter-mark"><span class="chapter-no">01</span><span class="rule" aria-hidden="true"></span><span class="chapter-name">Beyond the headlines</span></div>
+      <div class="latest-grid">
+        <div class="latest-copy" data-reveal>
+          <p class="eyebrow">Latest episode · <time datetime="2026-11-24T02:50:30Z">23 Nov 2026</time></p>
+          <h2 class="latest-title" id="latest-title">Election Security, China's AI Chips &amp; Washington's Inaction</h2>
           <p class="hosts">Col. Conrad Reynolds and Will Huff.</p>
           <p><a class="btn btn-primary" href="https://podcasts.apple.com/us/podcast/election-security-chinas-ai-chips-washingtons-inaction/id1695726516?i=1000803707981&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen on Apple Podcasts</a></p>
         </div>
-        <div class="play-wrap">
-          <p class="when"><time datetime="2026-02-24T23:07:15Z">24 Feb 2026</time></p>
+        <div class="screen" data-scene>
+          <p class="eyebrow screen-label">Newest video · <time datetime="2026-02-24T23:07:15Z">24 Feb 2026</time></p>
           <div class="frame" id="player">
             <button class="play" id="play" type="button" data-video="4Uzk8szGWJk" data-title="Stolen Elections, voting machines, and foreign influence. Colonel of Truth on YouTube.">
-              <span class="play-still" aria-hidden="true"><span class="play-go">Play</span></span>
+              <span class="play-still" aria-hidden="true"></span>
+              <span class="play-go" aria-hidden="true"><span class="play-tri"></span></span>
               <span class="play-title">‘Stolen Elections’ + Voting Machines + Foreign Influence</span>
             </button>
           </div>
         </div>
       </div>
-    </section>
-
-    <section class="host" id="voice">
-      <div class="host-photo" role="img" aria-label="Col. Conrad Reynolds at the microphone."></div>
-      <div class="host-copy">
-        <h2>The Colonel of Truth</h2>
-        <p>A weekly program with Col. Conrad Reynolds and Will Huff.</p>
-        <p>With the Arkansas Voter Integrity Initiative.</p>
-        <p><a class="text-link" href="https://www.avii.org" target="_blank" rel="noopener noreferrer">avii.org</a></p>
-        <img class="mark" src="media/mark.jpg" alt="The Colonel of Truth.">
+      <div class="stack-wrap">
+        <p class="eyebrow stack-head">Recent episodes</p>
+        <ol class="stack">
+          <li class="stack-card" style="--i:0">
+            <p class="card-date"><time datetime="2026-11-03T01:24:42Z">02 Nov 2026</time></p>
+            <h3 class="card-title">Election Eve 2026: Arkansas Ballot Issues, Key Races &amp; Iran</h3>
+            <p><a class="text-link" href="https://podcasts.apple.com/us/podcast/election-eve-2026-arkansas-ballot-issues-key-races-iran/id1695726516?i=1000799530980&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen on Apple Podcasts</a></p>
+          </li>
+          <li class="stack-card" style="--i:1">
+            <p class="card-date"><time datetime="2026-08-25T01:00:00Z">24 Aug 2026</time></p>
+            <h3 class="card-title">D.C. Election Update: Supreme Court, Lutnick &amp; the 100-Day Plan</h3>
+            <p><a class="text-link" href="https://podcasts.apple.com/us/podcast/d-c-election-update-supreme-court-lutnick-the-100-day-plan/id1695726516?i=1000785815481&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen on Apple Podcasts</a></p>
+          </li>
+          <li class="stack-card" style="--i:2">
+            <p class="card-date"><time datetime="2026-07-28T01:00:00Z">27 Jul 2026</time></p>
+            <h3 class="card-title">Why Voting Machines Must Go</h3>
+            <p><a class="text-link" href="https://podcasts.apple.com/us/podcast/why-voting-machines-must-go/id1695726516?i=1000779478723&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen on Apple Podcasts</a></p>
+          </li>
+          <li class="stack-card" style="--i:3">
+            <p class="card-date"><time datetime="2026-07-14T01:00:00Z">13 Jul 2026</time></p>
+            <h3 class="card-title">Tina Peters, Voting Machines, and the Fight for Paper Ballots</h3>
+            <p><a class="text-link" href="https://podcasts.apple.com/us/podcast/tina-peters-voting-machines-and-the-fight-for-paper-ballots/id1695726516?i=1000776814906&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen on Apple Podcasts</a></p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section class="book" id="book">
-      <img src="media/duped.jpg" alt="Duped, by Col. Conrad Reynolds and Will Huff.">
-      <div class="book-copy">
-        <h3>Duped</h3>
-        <p class="book-line">What the American people do not know about the voting machines.</p>
-        <p class="book-by">Col. Conrad Reynolds and Will Huff.</p>
-        <p><a class="btn" href="https://forttruth.com/duped-book" target="_blank" rel="noopener noreferrer">Pre-order</a></p>
+    <!-- Scene 3. The voice: a pinned image reveal. -->
+    <section class="voice" id="voice" aria-labelledby="voice-title" data-scene>
+      <div class="voice-stage">
+        <div class="voice-image" role="img" aria-label="Col. Conrad Reynolds at the microphone in the studio, the program mark and the American flag behind him."></div>
+        <div class="voice-shade" aria-hidden="true"></div>
+        <div class="voice-copy">
+          <div class="chapter-mark"><span class="chapter-no">02</span><span class="rule" aria-hidden="true"></span><span class="chapter-name">The voice</span></div>
+          <h2 class="voice-title" id="voice-title">The Colonel of Truth</h2>
+          <p class="voice-line" data-step="1">A weekly program with Col. Conrad Reynolds and Will Huff.</p>
+          <p class="voice-line" data-step="2">With the Arkansas Voter Integrity Initiative. <a class="text-link" href="https://www.avii.org" target="_blank" rel="noopener noreferrer">avii.org</a></p>
+          <img class="voice-mark" data-step="3" src="media/mark.jpg" alt="The Colonel of Truth program mark." width="2560" height="2560" loading="lazy" decoding="async">
+        </div>
       </div>
     </section>
 
-    <section class="paper record" id="archive">
-      <h2>The record</h2>
-      <label class="when" for="search">Search titles</label>
-      <input class="search" id="search" type="search" placeholder="Search episode titles" autocomplete="off">
-      <div class="filters" id="years" role="group" aria-label="Filter by year">
-        <button type="button" id="year-all" aria-pressed="true">All</button>
-      </div>
-      <p id="archive-status" aria-live="polite"></p>
-      <noscript>
-        <p><a href="https://podcasts.apple.com/us/podcast/the-colonel-of-truth/id1695726516">The catalog is on Apple Podcasts.</a></p>
-      </noscript>
-      <ol class="ledger" id="ledger"></ol>
-    </section>
-
-    <section class="paper" id="conversations">
-      <h2>Conversations</h2>
-      <div class="talks">
-        <article class="talk">
-          <p class="when"><time datetime="2026-10-27T00:36:06Z">26 Oct 2026</time></p>
-          <h3>Tina Peters</h3>
-          <p class="ep">Tina Peters Responds to 60 Minutes</p>
-          <p class="links"><a href="https://podcasts.apple.com/us/podcast/tina-peters-responds-to-60-minutes/id1695726516?i=1000798277955&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen</a></p>
-        </article>
-        <article class="talk">
-          <p class="when"><time datetime="2026-09-15T02:50:00Z">14 Sep 2026</time></p>
-          <h3>Bryan Norris</h3>
-          <p class="ep">Purged from the Party: Bryan Norris Speaks Out</p>
-          <p class="links"><a href="https://podcasts.apple.com/us/podcast/purged-from-the-party-bryan-norris-speaks-out/id1695726516?i=1000789702037&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen</a></p>
-        </article>
-        <article class="talk">
-          <p class="when"><time datetime="2026-06-09T01:00:00Z">08 Jun 2026</time></p>
-          <h3>Clint Lancaster</h3>
-          <p class="ep">Judge Fox's Ruling, Ballot Custody, and the Fight for Election Integrity</p>
-          <p class="links"><a href="https://podcasts.apple.com/us/podcast/judge-foxs-ruling-ballot-custody-and-the-fight/id1695726516?i=1000771889685&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen</a></p>
-        </article>
-        <article class="talk">
-          <p class="when"><time datetime="2026-02-24T00:49:27Z">23 Feb 2026</time></p>
-          <h3>Ralph Pezzullo and Gary Berntsen</h3>
-          <p class="ep">Voting Machines &amp; Foreign Influence | Inside Stolen Elections: The Take Down</p>
-          <p class="links"><a href="https://podcasts.apple.com/us/podcast/voting-machines-foreign-influence-inside-stolen-elections/id1695726516?i=1000751110602&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen</a> <a href="https://www.youtube.com/watch?v=4Uzk8szGWJk" target="_blank" rel="noopener noreferrer">Watch</a></p>
-        </article>
-        <article class="talk">
-          <p class="when"><time datetime="2026-02-03T00:00:00Z">02 Feb 2026</time></p>
-          <h3>Shannon Everett</h3>
-          <p class="ep">America's Trucking Crisis Exposed</p>
-          <p class="links"><a href="https://podcasts.apple.com/us/podcast/americas-trucking-crisis-exposed/id1695726516?i=1000747787823&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen</a> <a href="https://www.youtube.com/watch?v=3Bz9O_k5ON8" target="_blank" rel="noopener noreferrer">Watch</a></p>
-        </article>
-        <article class="talk">
-          <p class="when"><time datetime="2025-11-04T16:37:40Z">04 Nov 2025</time></p>
-          <h3>Doc Washburn</h3>
-          <p class="ep">Doc Washburn: Exposing Hypocrisy and Violence on the Left</p>
-          <p class="links"><a href="https://podcasts.apple.com/us/podcast/doc-washburn-exposing-hypocrisy-and-violence-on-the-left/id1695726516?i=1000735237141&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen</a></p>
-        </article>
-        <article class="talk">
-          <p class="when"><time datetime="2024-05-09T14:26:26Z">09 May 2024</time></p>
-          <h3>Laurie Gross</h3>
-          <p class="ep">Arkansas Election Commissioner Talks About Switch to Paper Ballots</p>
-          <p class="links"><a href="https://podcasts.apple.com/us/podcast/arkansas-election-commissioner-talks-about-switch-to/id1695726516?i=1000655062524&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen</a> <a href="https://www.youtube.com/watch?v=RHSwQAFOV08" target="_blank" rel="noopener noreferrer">Watch</a></p>
-        </article>
-        <article class="talk">
-          <p class="when"><time datetime="2024-02-06">06 Feb 2024</time></p>
-          <h3>Wendy Rogers</h3>
-          <p class="ep">Sen. Wendy Rogers Talks AZ Politics</p>
-          <p class="links"><a href="https://www.youtube.com/watch?v=N4SFXVDn8do" target="_blank" rel="noopener noreferrer">Watch</a></p>
-        </article>
-        <article class="talk">
-          <p class="when"><time datetime="2023-12-26T00:00:00Z">25 Dec 2023</time></p>
-          <h3>Eduardo Bolsonaro</h3>
-          <p class="ep">Brazilian Congressman Eduardo Bolsonaro Talks About Election Equipment and Free Speech Suppression</p>
-          <p class="links"><a href="https://podcasts.apple.com/us/podcast/brazilian-congressman-eduardo-bolsonaro-talks-about/id1695726516?i=1000643282854&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen</a> <a href="https://www.youtube.com/watch?v=wBnemYEyQb0" target="_blank" rel="noopener noreferrer">Watch</a></p>
-        </article>
-        <article class="talk">
-          <p class="when"><time datetime="2023-12-06T20:13:57Z">06 Dec 2023</time></p>
-          <h3>Janel Brandtjen</h3>
-          <p class="ep">Rep. Brandtjen Talks Wisconsin Elections and Legislative Battles</p>
-          <p class="links"><a href="https://podcasts.apple.com/us/podcast/rep-brandtjen-talks-wisconsin-elections-and/id1695726516?i=1000637725632&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen</a> <a href="https://www.youtube.com/watch?v=xr5dk-nr86w" target="_blank" rel="noopener noreferrer">Watch</a></p>
-        </article>
-        <article class="talk">
-          <p class="when"><time datetime="2023-11-07T00:18:38Z">06 Nov 2023</time></p>
-          <h3>Michael Gableman</h3>
-          <p class="ep">Justice Michael Gableman on Wisconsin Elections</p>
-          <p class="links"><a href="https://podcasts.apple.com/us/podcast/justice-michael-gableman-on-wisconsin-elections/id1695726516?i=1000633913128&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen</a> <a href="https://www.youtube.com/watch?v=9re_d_2K1A4" target="_blank" rel="noopener noreferrer">Watch</a></p>
-        </article>
-        <article class="talk">
-          <p class="when"><time datetime="2023-11-07T00:03:25Z">06 Nov 2023</time></p>
-          <h3>Robert Bowes</h3>
-          <p class="ep">Former Trump Staffer Robert Bowes Talks Elections and More</p>
-          <p class="links"><a href="https://podcasts.apple.com/us/podcast/former-trump-staffer-robert-bowes-talks-elections-and-more/id1695726516?i=1000633912947&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen</a> <a href="https://www.youtube.com/watch?v=4PbWkb3v6u0" target="_blank" rel="noopener noreferrer">Watch</a></p>
-        </article>
-        <article class="talk">
-          <p class="when"><time datetime="2023-10-16T20:49:36Z">16 Oct 2023</time></p>
-          <h3>Mindy McAlindon</h3>
-          <p class="ep">AR Rep Mindy McAlindon Talks Arkansas Elections and More</p>
-          <p class="links"><a href="https://podcasts.apple.com/us/podcast/ar-rep-mindy-mcalindon-talks-arkansas-elections-and-more/id1695726516?i=1000631530739&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen</a> <a href="https://www.youtube.com/watch?v=7_e4AwcCwMk" target="_blank" rel="noopener noreferrer">Watch</a></p>
-        </article>
-        <article class="talk">
-          <p class="when"><time datetime="2023-10-14T17:35:11Z">14 Oct 2023</time></p>
-          <h3>Eli Crane</h3>
-          <p class="ep">Freedom Caucus Member Eli Crane, Congressman from AZ, Talks About Stances</p>
-          <p class="links"><a href="https://podcasts.apple.com/us/podcast/freedom-caucus-member-eli-crane-congressman-from-az/id1695726516?i=1000631315681&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen</a> <a href="https://www.youtube.com/watch?v=9BCvcbAsMuw" target="_blank" rel="noopener noreferrer">Watch</a></p>
-        </article>
-        <article class="talk">
-          <p class="when"><time datetime="2023-10-09T22:47:30Z">09 Oct 2023</time></p>
-          <h3>Angela Shepherd</h3>
-          <p class="ep">Election Machine Vulnerability Exposed</p>
-          <p class="links"><a href="https://podcasts.apple.com/us/podcast/election-machine-vulnerability-exposed/id1695726516?i=1000630753456&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen</a></p>
-        </article>
-        <article class="talk">
-          <p class="when"><time datetime="2023-09-25T22:53:11Z">25 Sep 2023</time></p>
-          <h3>Mark Finchem</h3>
-          <p class="ep">Mark Finchem from Arizona Talks Republican Platform and Election Security</p>
-          <p class="links"><a href="https://podcasts.apple.com/us/podcast/mark-finchem-from-arizona-talks-republican-platform/id1695726516?i=1000629136470&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen</a></p>
-        </article>
-        <article class="talk">
-          <p class="when"><time datetime="2023-09-20T23:46:34Z">20 Sep 2023</time></p>
-          <h3>Harrison Floyd</h3>
-          <p class="ep">Harrison Floyd — A Trump Codefendant in Fulton County Tells His Story</p>
-          <p class="links"><a href="https://podcasts.apple.com/us/podcast/harrison-floyd-a-trump-codefendant-in-fulton-county/id1695726516?i=1000628636026&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen</a></p>
-        </article>
-        <article class="talk">
-          <p class="when"><time datetime="2023-09-18T20:14:41Z">18 Sep 2023</time></p>
-          <h3>Douglas Jones</h3>
-          <p class="ep">Dr. Douglas Jones Election Technology Expert — U of Iowa</p>
-          <p class="links"><a href="https://podcasts.apple.com/us/podcast/dr-douglas-jones-election-technology-expert-u-of-iowa/id1695726516?i=1000628328344&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen</a></p>
-        </article>
-        <article class="talk">
-          <p class="when"><time datetime="2023-09-18T19:49:01Z">18 Sep 2023</time></p>
-          <h3>Philip Stark</h3>
-          <p class="ep">Professor Stark from UC Berkeley Discusses Secure Voting (Part 2)</p>
-          <p class="links"><a href="https://podcasts.apple.com/us/podcast/professor-stark-from-uc-berkeley-discusses-secure-voting/id1695726516?i=1000628318358&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen</a></p>
-        </article>
-        <article class="talk">
-          <p class="when"><time datetime="2023-09-18T19:40:47Z">18 Sep 2023</time></p>
-          <h3>Walter Daugherity</h3>
-          <p class="ep">6 Reasons Why Computers Should Not Be Used in Elections</p>
-          <p class="links"><a href="https://podcasts.apple.com/us/podcast/6-reasons-why-computers-should-not-be-used-in-elections/id1695726516?i=1000628310472&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen</a></p>
-        </article>
-        <article class="talk">
-          <p class="when"><time datetime="2023-09-18T19:32:13Z">18 Sep 2023</time></p>
-          <h3>Andrew Appel</h3>
-          <p class="ep">Dr. Appel — Princeton Prof — Discusses Securing Our Elections With Paper Ballots and Hand Counts</p>
-          <p class="links"><a href="https://podcasts.apple.com/us/podcast/dr-appel-princeton-prof-discusses-securing-our-elections/id1695726516?i=1000628310599&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen</a> <a href="https://www.youtube.com/watch?v=AffWV6D99KU" target="_blank" rel="noopener noreferrer">Watch</a></p>
-        </article>
-        <article class="talk">
-          <p class="when"><time datetime="2023-07-17T19:58:02Z">17 Jul 2023</time></p>
-          <h3>Kari Lake</h3>
-          <p class="ep">Kari Lake Talks Future Plans</p>
-          <p class="links"><a href="https://podcasts.apple.com/us/podcast/kari-lake-talks-future-plans/id1695726516?i=1000621437069&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen</a> <a href="https://www.youtube.com/watch?v=M4TsvedANFg" target="_blank" rel="noopener noreferrer">Watch</a></p>
-        </article>
+    <!-- Scene 4. The book, on paper. -->
+    <section class="book" id="book" aria-labelledby="book-title" data-scene>
+      <div class="chapter-mark"><span class="chapter-no">03</span><span class="rule" aria-hidden="true"></span><span class="chapter-name">The book</span></div>
+      <div class="book-stage">
+        <h2 class="book-word" id="book-title">Duped</h2>
+        <div class="book-photo">
+          <img src="media/duped-cut.webp" alt="Two copies of Duped, by Col. Conrad Reynolds and Will Huff." width="746" height="1020" loading="lazy" decoding="async">
+        </div>
+        <div class="book-copy" data-reveal>
+          <p class="book-line">What the American people do not know about the voting machines.</p>
+          <p class="book-by">Col. Conrad Reynolds and Will Huff.</p>
+          <p><a class="btn btn-ink" href="https://forttruth.com/duped-book" target="_blank" rel="noopener noreferrer">Pre-order</a></p>
+        </div>
       </div>
     </section>
 
-    <section class="paper connect" id="connect">
-      <h2>Stay with the program</h2>
+    <!-- Scene 5. Conversations: a credits roll. -->
+    <section class="credits" id="conversations" aria-labelledby="credits-title">
+      <div class="credits-side">
+        <div class="chapter-mark"><span class="chapter-no">04</span><span class="rule" aria-hidden="true"></span><span class="chapter-name">Conversations</span></div>
+        <h2 class="credits-title" id="credits-title">At the table</h2>
+        <p class="credits-note">22 guests, each with the episode where they sat down with the Colonel.</p>
+      </div>
+      <ol class="credit-list" id="credit-list">
+        <li class="credit">
+          <h3 class="credit-name">Tina Peters</h3>
+          <p class="credit-ep">Tina Peters Responds to 60 Minutes</p>
+          <p class="credit-meta"><time datetime="2026-10-27T00:36:06Z">26 Oct 2026</time> <a href="https://podcasts.apple.com/us/podcast/tina-peters-responds-to-60-minutes/id1695726516?i=1000798277955&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen<span class="sr-only"> — Tina Peters</span></a></p>
+        </li>
+        <li class="credit">
+          <h3 class="credit-name">Bryan Norris</h3>
+          <p class="credit-ep">Purged from the Party: Bryan Norris Speaks Out</p>
+          <p class="credit-meta"><time datetime="2026-09-15T02:50:00Z">14 Sep 2026</time> <a href="https://podcasts.apple.com/us/podcast/purged-from-the-party-bryan-norris-speaks-out/id1695726516?i=1000789702037&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen<span class="sr-only"> — Bryan Norris</span></a></p>
+        </li>
+        <li class="credit">
+          <h3 class="credit-name">Clint Lancaster</h3>
+          <p class="credit-ep">Judge Fox's Ruling, Ballot Custody, and the Fight for Election Integrity</p>
+          <p class="credit-meta"><time datetime="2026-06-09T01:00:00Z">08 Jun 2026</time> <a href="https://podcasts.apple.com/us/podcast/judge-foxs-ruling-ballot-custody-and-the-fight/id1695726516?i=1000771889685&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen<span class="sr-only"> — Clint Lancaster</span></a></p>
+        </li>
+        <li class="credit">
+          <h3 class="credit-name">Ralph Pezzullo and Gary Berntsen</h3>
+          <p class="credit-ep">Voting Machines &amp; Foreign Influence | Inside Stolen Elections: The Take Down</p>
+          <p class="credit-meta"><time datetime="2026-02-24T00:49:27Z">23 Feb 2026</time> <a href="https://podcasts.apple.com/us/podcast/voting-machines-foreign-influence-inside-stolen-elections/id1695726516?i=1000751110602&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen<span class="sr-only"> — Ralph Pezzullo and Gary Berntsen</span></a> <a href="https://www.youtube.com/watch?v=4Uzk8szGWJk" target="_blank" rel="noopener noreferrer">Watch<span class="sr-only"> — Ralph Pezzullo and Gary Berntsen</span></a></p>
+        </li>
+        <li class="credit">
+          <h3 class="credit-name">Shannon Everett</h3>
+          <p class="credit-ep">America's Trucking Crisis Exposed</p>
+          <p class="credit-meta"><time datetime="2026-02-03T00:00:00Z">02 Feb 2026</time> <a href="https://podcasts.apple.com/us/podcast/americas-trucking-crisis-exposed/id1695726516?i=1000747787823&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen<span class="sr-only"> — Shannon Everett</span></a> <a href="https://www.youtube.com/watch?v=3Bz9O_k5ON8" target="_blank" rel="noopener noreferrer">Watch<span class="sr-only"> — Shannon Everett</span></a></p>
+        </li>
+        <li class="credit">
+          <h3 class="credit-name">Doc Washburn</h3>
+          <p class="credit-ep">Doc Washburn: Exposing Hypocrisy and Violence on the Left</p>
+          <p class="credit-meta"><time datetime="2025-11-04T16:37:40Z">04 Nov 2025</time> <a href="https://podcasts.apple.com/us/podcast/doc-washburn-exposing-hypocrisy-and-violence-on-the-left/id1695726516?i=1000735237141&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen<span class="sr-only"> — Doc Washburn</span></a></p>
+        </li>
+        <li class="credit">
+          <h3 class="credit-name">Laurie Gross</h3>
+          <p class="credit-ep">Arkansas Election Commissioner Talks About Switch to Paper Ballots</p>
+          <p class="credit-meta"><time datetime="2024-05-09T14:26:26Z">09 May 2024</time> <a href="https://podcasts.apple.com/us/podcast/arkansas-election-commissioner-talks-about-switch-to/id1695726516?i=1000655062524&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen<span class="sr-only"> — Laurie Gross</span></a> <a href="https://www.youtube.com/watch?v=RHSwQAFOV08" target="_blank" rel="noopener noreferrer">Watch<span class="sr-only"> — Laurie Gross</span></a></p>
+        </li>
+        <li class="credit">
+          <h3 class="credit-name">Wendy Rogers</h3>
+          <p class="credit-ep">Sen. Wendy Rogers Talks AZ Politics</p>
+          <p class="credit-meta"><time datetime="2024-02-06">06 Feb 2024</time> <a href="https://www.youtube.com/watch?v=N4SFXVDn8do" target="_blank" rel="noopener noreferrer">Watch<span class="sr-only"> — Wendy Rogers</span></a></p>
+        </li>
+        <li class="credit">
+          <h3 class="credit-name">Eduardo Bolsonaro</h3>
+          <p class="credit-ep">Brazilian Congressman Eduardo Bolsonaro Talks About Election Equipment and Free Speech Suppression</p>
+          <p class="credit-meta"><time datetime="2023-12-26T00:00:00Z">25 Dec 2023</time> <a href="https://podcasts.apple.com/us/podcast/brazilian-congressman-eduardo-bolsonaro-talks-about/id1695726516?i=1000643282854&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen<span class="sr-only"> — Eduardo Bolsonaro</span></a> <a href="https://www.youtube.com/watch?v=wBnemYEyQb0" target="_blank" rel="noopener noreferrer">Watch<span class="sr-only"> — Eduardo Bolsonaro</span></a></p>
+        </li>
+        <li class="credit">
+          <h3 class="credit-name">Janel Brandtjen</h3>
+          <p class="credit-ep">Rep. Brandtjen Talks Wisconsin Elections and Legislative Battles</p>
+          <p class="credit-meta"><time datetime="2023-12-06T20:13:57Z">06 Dec 2023</time> <a href="https://podcasts.apple.com/us/podcast/rep-brandtjen-talks-wisconsin-elections-and/id1695726516?i=1000637725632&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen<span class="sr-only"> — Janel Brandtjen</span></a> <a href="https://www.youtube.com/watch?v=xr5dk-nr86w" target="_blank" rel="noopener noreferrer">Watch<span class="sr-only"> — Janel Brandtjen</span></a></p>
+        </li>
+        <li class="credit">
+          <h3 class="credit-name">Michael Gableman</h3>
+          <p class="credit-ep">Justice Michael Gableman on Wisconsin Elections</p>
+          <p class="credit-meta"><time datetime="2023-11-07T00:18:38Z">06 Nov 2023</time> <a href="https://podcasts.apple.com/us/podcast/justice-michael-gableman-on-wisconsin-elections/id1695726516?i=1000633913128&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen<span class="sr-only"> — Michael Gableman</span></a> <a href="https://www.youtube.com/watch?v=9re_d_2K1A4" target="_blank" rel="noopener noreferrer">Watch<span class="sr-only"> — Michael Gableman</span></a></p>
+        </li>
+        <li class="credit">
+          <h3 class="credit-name">Robert Bowes</h3>
+          <p class="credit-ep">Former Trump Staffer Robert Bowes Talks Elections and More</p>
+          <p class="credit-meta"><time datetime="2023-11-07T00:03:25Z">06 Nov 2023</time> <a href="https://podcasts.apple.com/us/podcast/former-trump-staffer-robert-bowes-talks-elections-and-more/id1695726516?i=1000633912947&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen<span class="sr-only"> — Robert Bowes</span></a> <a href="https://www.youtube.com/watch?v=4PbWkb3v6u0" target="_blank" rel="noopener noreferrer">Watch<span class="sr-only"> — Robert Bowes</span></a></p>
+        </li>
+        <li class="credit">
+          <h3 class="credit-name">Mindy McAlindon</h3>
+          <p class="credit-ep">AR Rep Mindy McAlindon Talks Arkansas Elections and More</p>
+          <p class="credit-meta"><time datetime="2023-10-16T20:49:36Z">16 Oct 2023</time> <a href="https://podcasts.apple.com/us/podcast/ar-rep-mindy-mcalindon-talks-arkansas-elections-and-more/id1695726516?i=1000631530739&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen<span class="sr-only"> — Mindy McAlindon</span></a> <a href="https://www.youtube.com/watch?v=7_e4AwcCwMk" target="_blank" rel="noopener noreferrer">Watch<span class="sr-only"> — Mindy McAlindon</span></a></p>
+        </li>
+        <li class="credit">
+          <h3 class="credit-name">Eli Crane</h3>
+          <p class="credit-ep">Freedom Caucus Member Eli Crane, Congressman from AZ, Talks About Stances</p>
+          <p class="credit-meta"><time datetime="2023-10-14T17:35:11Z">14 Oct 2023</time> <a href="https://podcasts.apple.com/us/podcast/freedom-caucus-member-eli-crane-congressman-from-az/id1695726516?i=1000631315681&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen<span class="sr-only"> — Eli Crane</span></a> <a href="https://www.youtube.com/watch?v=9BCvcbAsMuw" target="_blank" rel="noopener noreferrer">Watch<span class="sr-only"> — Eli Crane</span></a></p>
+        </li>
+        <li class="credit">
+          <h3 class="credit-name">Angela Shepherd</h3>
+          <p class="credit-ep">Election Machine Vulnerability Exposed</p>
+          <p class="credit-meta"><time datetime="2023-10-09T22:47:30Z">09 Oct 2023</time> <a href="https://podcasts.apple.com/us/podcast/election-machine-vulnerability-exposed/id1695726516?i=1000630753456&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen<span class="sr-only"> — Angela Shepherd</span></a></p>
+        </li>
+        <li class="credit">
+          <h3 class="credit-name">Mark Finchem</h3>
+          <p class="credit-ep">Mark Finchem from Arizona Talks Republican Platform and Election Security</p>
+          <p class="credit-meta"><time datetime="2023-09-25T22:53:11Z">25 Sep 2023</time> <a href="https://podcasts.apple.com/us/podcast/mark-finchem-from-arizona-talks-republican-platform/id1695726516?i=1000629136470&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen<span class="sr-only"> — Mark Finchem</span></a></p>
+        </li>
+        <li class="credit">
+          <h3 class="credit-name">Harrison Floyd</h3>
+          <p class="credit-ep">Harrison Floyd — A Trump Codefendant in Fulton County Tells His Story</p>
+          <p class="credit-meta"><time datetime="2023-09-20T23:46:34Z">20 Sep 2023</time> <a href="https://podcasts.apple.com/us/podcast/harrison-floyd-a-trump-codefendant-in-fulton-county/id1695726516?i=1000628636026&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen<span class="sr-only"> — Harrison Floyd</span></a></p>
+        </li>
+        <li class="credit">
+          <h3 class="credit-name">Douglas Jones</h3>
+          <p class="credit-ep">Dr. Douglas Jones Election Technology Expert — U of Iowa</p>
+          <p class="credit-meta"><time datetime="2023-09-18T20:14:41Z">18 Sep 2023</time> <a href="https://podcasts.apple.com/us/podcast/dr-douglas-jones-election-technology-expert-u-of-iowa/id1695726516?i=1000628328344&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen<span class="sr-only"> — Douglas Jones</span></a></p>
+        </li>
+        <li class="credit">
+          <h3 class="credit-name">Philip Stark</h3>
+          <p class="credit-ep">Professor Stark from UC Berkeley Discusses Secure Voting (Part 2)</p>
+          <p class="credit-meta"><time datetime="2023-09-18T19:49:01Z">18 Sep 2023</time> <a href="https://podcasts.apple.com/us/podcast/professor-stark-from-uc-berkeley-discusses-secure-voting/id1695726516?i=1000628318358&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen<span class="sr-only"> — Philip Stark</span></a></p>
+        </li>
+        <li class="credit">
+          <h3 class="credit-name">Walter Daugherity</h3>
+          <p class="credit-ep">6 Reasons Why Computers Should Not Be Used in Elections</p>
+          <p class="credit-meta"><time datetime="2023-09-18T19:40:47Z">18 Sep 2023</time> <a href="https://podcasts.apple.com/us/podcast/6-reasons-why-computers-should-not-be-used-in-elections/id1695726516?i=1000628310472&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen<span class="sr-only"> — Walter Daugherity</span></a></p>
+        </li>
+        <li class="credit">
+          <h3 class="credit-name">Andrew Appel</h3>
+          <p class="credit-ep">Dr. Appel — Princeton Prof — Discusses Securing Our Elections With Paper Ballots and Hand Counts</p>
+          <p class="credit-meta"><time datetime="2023-09-18T19:32:13Z">18 Sep 2023</time> <a href="https://podcasts.apple.com/us/podcast/dr-appel-princeton-prof-discusses-securing-our-elections/id1695726516?i=1000628310599&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen<span class="sr-only"> — Andrew Appel</span></a> <a href="https://www.youtube.com/watch?v=AffWV6D99KU" target="_blank" rel="noopener noreferrer">Watch<span class="sr-only"> — Andrew Appel</span></a></p>
+        </li>
+        <li class="credit">
+          <h3 class="credit-name">Kari Lake</h3>
+          <p class="credit-ep">Kari Lake Talks Future Plans</p>
+          <p class="credit-meta"><time datetime="2023-07-17T19:58:02Z">17 Jul 2023</time> <a href="https://podcasts.apple.com/us/podcast/kari-lake-talks-future-plans/id1695726516?i=1000621437069&amp;uo=4" target="_blank" rel="noopener noreferrer">Listen<span class="sr-only"> — Kari Lake</span></a> <a href="https://www.youtube.com/watch?v=M4TsvedANFg" target="_blank" rel="noopener noreferrer">Watch<span class="sr-only"> — Kari Lake</span></a></p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Scene 6. The record. -->
+    <section class="record" id="archive" aria-labelledby="record-title" data-scene>
+      <div class="record-side">
+        <div class="chapter-mark"><span class="chapter-no">05</span><span class="rule" aria-hidden="true"></span><span class="chapter-name">The record</span></div>
+        <p class="record-count" aria-hidden="true">103</p>
+        <h2 class="record-title" id="record-title">Every episode, on the record</h2>
+        <p class="record-note">Titles from the Apple Podcasts listing for The Colonel of Truth, retrieved 5 Dec 2026. Dates in Central Time.</p>
+        <label class="eyebrow" for="search">Search titles</label>
+        <input class="search" id="search" type="search" placeholder="Paper ballots, Tina Peters, Arkansas…" autocomplete="off">
+        <div class="filters" id="years" role="group" aria-label="Filter by year">
+          <button type="button" id="year-all" aria-pressed="true">All</button>
+        </div>
+        <p class="record-status" id="archive-status" aria-live="polite"></p>
+      </div>
+      <div class="record-list">
+        <noscript>
+          <p><a href="https://podcasts.apple.com/us/podcast/the-colonel-of-truth/id1695726516">The catalog is on Apple Podcasts.</a></p>
+        </noscript>
+        <ol class="ledger" id="ledger"></ol>
+      </div>
+    </section>
+
+    <!-- Scene 7. Channels. -->
+    <section class="connect" id="connect" aria-labelledby="connect-title">
+      <div class="chapter-mark"><span class="chapter-no">06</span><span class="rule" aria-hidden="true"></span><span class="chapter-name">Stay with the program</span></div>
+      <h2 class="sr-only" id="connect-title">Stay with the program</h2>
       <ul class="channels">
         <li><a href="https://www.youtube.com/@ColonelofTruth" target="_blank" rel="noopener noreferrer">YouTube</a></li>
         <li><a href="https://rumble.com/user/FortTruth" target="_blank" rel="noopener noreferrer">Rumble</a></li>
@@ -280,14 +311,18 @@
         <li><a href="https://forttruth.com/contact" target="_blank" rel="noopener noreferrer">Contact</a></li>
       </ul>
     </section>
-
-    <section class="paper close" id="close">
-      <p class="mast">Fort Truth</p>
-      <p class="credit">The program, the photographs, and the episode titles belong to The Colonel of Truth and its official channels.</p>
-      <p class="disclaimer">Design Concept — Unofficial Preview</p>
-    </section>
   </main>
-  <script src="js/scrub.js"></script>
+
+  <!-- Closing scene: the light comes to rest. -->
+  <footer class="close" data-scene>
+    <div class="close-light" aria-hidden="true"></div>
+    <div class="close-copy">
+      <p class="close-mark">Fort Truth</p>
+      <p class="close-credit">The program, the photographs, and the episode titles belong to The Colonel of Truth and its official channels.</p>
+      <p class="close-disclaimer">Design Concept — Unofficial Preview</p>
+    </div>
+  </footer>
+
   <script src="js/site.js"></script>
 </body>
 </html>
