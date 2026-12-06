@@ -180,6 +180,11 @@
         var cr = close.getBoundingClientRect();
         setVar(close, "--p", clamp01((vh - cr.top) / Math.max(1, cr.height)));
       }
+      var connect = document.getElementById("connect");
+      if (connect) {
+        var kr = connect.getBoundingClientRect();
+        setVar(connect, "--p", clamp01((vh - kr.top) / (vh * 0.85)));
+      }
     }
 
     // card over card: how far the next scene covers this one
