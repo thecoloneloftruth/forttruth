@@ -329,7 +329,6 @@ body.on-paper .chapters a:hover, body.on-paper .chapters a[aria-current] { color
    ========================================================== */
 .scene { position: relative; z-index: 2; }
 .latest {
-  margin-top: -50svh;
   background: var(--charcoal);
   padding: clamp(80px, 12vw, 160px) var(--gut) clamp(60px, 8vw, 120px);
   box-shadow: 0 -40px 80px rgba(0, 0, 0, .45);
@@ -444,17 +443,25 @@ body.on-paper .chapters a:hover, body.on-paper .chapters a[aria-current] { color
    ========================================================== */
 .book {
   --p: 0; position: relative; z-index: 2;
+  margin-top: -50svh; box-shadow: 0 -40px 80px rgba(0, 0, 0, .45);
   background: var(--ivory); color: var(--ink);
   padding: clamp(90px, 11vw, 170px) var(--gut);
 }
 .book .chapter-mark, .book .chapter-no { color: var(--ink); }
+.book::before { /* the curtain edge */
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: var(--crimson); transform-origin: left; transform: scaleX(var(--edge, 0));
+  transition: transform 1.4s var(--ease);
+}
+.book.is-in::before { --edge: 1; }
 .book-stage { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; min-height: 70svh; }
 .book-word {
-  grid-column: 1 / span 9; grid-row: 1;
+  grid-column: 1 / span 6; grid-row: 1; justify-self: start; text-align: left;
   font-family: var(--serif); font-weight: 600; font-variation-settings: "opsz" 60;
-  font-size: clamp(110px, 21vw, 360px); line-height: .8; letter-spacing: -.035em;
+  font-size: clamp(88px, 16.8vw, 288px); line-height: .8; letter-spacing: -.035em;
   color: var(--ink);
-  transform: translate3d(calc(var(--p) * -6vw), 0, 0);
+  /* rises into place; never moves sideways, so it stays on the left edge and clear of the cover */
+  transform: translate3d(0, calc((.5 - var(--p)) * 5vw), 0);
   z-index: 1;
 }
 .book-3d {
@@ -720,7 +727,7 @@ body.on-paper .chapters a:hover, body.on-paper .chapters a[aria-current] { color
   .film-toggle { left: 20px; bottom: 6px; }
   .hero-cue { display: none; }
 
-  .latest { margin-top: -30svh; }
+  .book { margin-top: -30svh; }
   .stack-card { top: calc(84px + var(--i) * 14px); margin-bottom: 10vh; min-height: 200px; }
 
   .voice { height: 220svh; }
@@ -735,8 +742,8 @@ body.on-paper .chapters a:hover, body.on-paper .chapters a[aria-current] { color
   .voice-mark { width: 84px; }
 
   .book-stage { display: block; min-height: 0; }
-  .book-word { font-size: 31vw; }
-  .book-3d { margin: -8vw auto 0; width: 62vw; }
+  .book-word { font-size: 24.8vw; }
+  .book-3d { margin: 9vw auto 0; width: 62vw; }
   .book-copy { margin-top: 48px; }
   .listen .btn { flex: 1 1 auto; justify-content: center; }
 
@@ -772,13 +779,13 @@ body.on-paper .chapters a:hover, body.on-paper .chapters a[aria-current] { color
   .hero { --p: 0 !important; --mx: 0 !important; --my: 0 !important; }
   .hero-wrap { height: auto; }
   .hero { position: relative; }
-  .latest { margin-top: 0; }
+  .latest, .book { margin-top: 0; }
   .atmos-beam, .atmos-dust, .atmos-grain, .hero-cue, .film-dot { animation: none !important; }
   .js .hero .hero-figure img, .js .hero .hero-title .line > span,
   .js .hero .hero-kicker, .js .hero .hero-motto, .js .hero .hero-lede, .js .hero .hero-actions, .js .hero .hero-caption,
   .js [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
   .js [data-reveal] { filter: none !important; }
-  .js .chapter-mark .rule, .latest::before { --rule: 1; --edge: 1; transition: none; }
+  .js .chapter-mark .rule, .latest::before, .book::before { --rule: 1; --edge: 1; transition: none; }
   .voice { height: auto; }
   .voice-stage { position: relative; height: 100svh; }
   .voice-image { clip-path: none; transform: none; }

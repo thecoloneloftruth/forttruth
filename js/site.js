@@ -147,8 +147,8 @@
     var heroRect = hero ? hero.getBoundingClientRect() : null;
     var heroIsVisible = !!heroRect && heroRect.bottom > 0 && y < (heroWrap ? heroWrap.offsetHeight : vh);
     // the poster is covered once the next scene reaches the top
-    var latest = document.getElementById("latest");
-    if (latest) heroIsVisible = heroIsVisible && latest.getBoundingClientRect().top > 0;
+    var firstCard = document.getElementById("book");
+    if (firstCard) heroIsVisible = heroIsVisible && firstCard.getBoundingClientRect().top > 0;
     if (video && heroIsVisible !== heroVisible) {
       heroVisible = heroIsVisible;
       if (!heroVisible) video.pause();
@@ -240,7 +240,7 @@
   kick();
 
   /* Reveals and chapter rules */
-  var revealTargets = document.querySelectorAll("[data-reveal], .chapter-mark, .latest");
+  var revealTargets = document.querySelectorAll("[data-reveal], .chapter-mark, .latest, .book");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
