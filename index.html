@@ -46,10 +46,8 @@
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="hero-film" aria-hidden="true">
           <img class="hero-still" src="assets/hero-still.webp" alt="" width="1280" height="720" decoding="async">
-          <video class="hero-video" id="hero-video" muted loop playsinline autoplay preload="auto" poster="assets/hero-still.webp" tabindex="-1" disablepictureinpicture disableremoteplayback>
-            <source src="assets/hero-loop.mp4" type="video/mp4">
-          </video>
         </div>
+        <div class="hero-words" id="hero-words" aria-hidden="true"></div>
         <div class="hero-atmos" aria-hidden="true">
           <span class="atmos-beam"></span>
           <span class="atmos-dust"></span>
@@ -58,7 +56,7 @@
         <figure class="hero-figure">
           <picture>
             <source media="(max-width: 760px)" srcset="media/conrad-800.webp">
-            <img src="media/conrad-1600.webp" alt="Col. Conrad Reynolds, host of The Colonel of Truth, smiling at the studio desk." width="1971" height="1896" fetchpriority="high" decoding="async">
+            <img src="media/conrad-1600.webp" alt="Col. Conrad Reynolds, host of The Colonel of Truth, smiling with a thumbs-up." width="1600" height="1844" fetchpriority="high" decoding="async">
           </picture>
           <figcaption class="hero-caption">Col. Conrad Reynolds<span>Host</span></figcaption>
         </figure>
@@ -73,9 +71,6 @@
             <a class="btn btn-quiet" href="#archive">Explore Episodes</a>
           </div>
         </div>
-        <button class="film-toggle" id="film-toggle" type="button" aria-pressed="false" hidden>
-          <span class="film-dot" aria-hidden="true"></span><span class="film-label">Pause film</span>
-        </button>
         <span class="hero-cue" aria-hidden="true"></span>
       </section>
     </div>
@@ -175,6 +170,10 @@
         <div class="chapter-mark"><span class="chapter-no">04</span><span class="rule" aria-hidden="true"></span><span class="chapter-name">Conversations</span></div>
         <h2 class="credits-title" id="credits-title">At the table</h2>
         <p class="credits-note">22 guests, each with the episode where they sat down with the Colonel.</p>
+        <figure class="side-photo credits-photo">
+          <img src="media/conrad-studio-1200.webp" srcset="media/conrad-studio-600.webp 600w, media/conrad-studio-1200.webp 1200w" sizes="(max-width: 1080px) min(86vw, 360px), 320px" alt="Col. Conrad Reynolds in studio headphones, leaning toward the microphone during a recording." width="1200" height="1500" loading="lazy" decoding="async">
+          <figcaption>In the studio, at the microphone.</figcaption>
+        </figure>
       </div>
       <ol class="credit-list" id="credit-list">
         <li class="credit">
@@ -305,6 +304,10 @@
         <p class="record-status" id="archive-status" aria-live="polite"></p>
       </div>
       <div class="record-list">
+        <figure class="side-photo record-photo">
+          <img src="media/conrad-podium-1200.webp" srcset="media/conrad-podium-600.webp 600w, media/conrad-podium-1200.webp 1200w" sizes="(max-width: 1080px) 90vw, 54vw" alt="Col. Conrad Reynolds standing at a podium and speaking into a microphone to a seated audience." width="1200" height="900" loading="lazy" decoding="async">
+          <figcaption>Live, in the room. The conversation off the air.</figcaption>
+        </figure>
         <noscript>
           <p><a href="https://podcasts.apple.com/us/podcast/the-colonel-of-truth/id1695726516">The catalog is on Apple Podcasts.</a></p>
         </noscript>
@@ -341,7 +344,10 @@
   <footer class="close">
     <a class="close-mark" href="#top"><img src="media/logo-mark-96.webp" srcset="media/logo-mark-96.webp 1x, media/logo-mark-192.webp 2x" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Fort Truth</span></a>
     <p class="close-credit">The program, the photographs, and the episode titles belong to The Colonel of Truth and its official channels.</p>
-    <p class="close-disclaimer">Design Concept — Unofficial Preview</p>
+    <div class="close-legal">
+      <p class="close-disclaimer">Design Concept — Unofficial Preview</p>
+      <p class="close-studio">Created and developed by <a href="https://www.yoenso.com" target="_blank" rel="noopener noreferrer">Yoenso</a></p>
+    </div>
   </footer>
 
   <script src="js/site.js"></script>
