@@ -1,8 +1,6 @@
 # Fort Truth
 
-Design concept for The Colonel of Truth. Unofficial preview.
-
-The program’s own site remains [forttruth.com](https://forttruth.com). This folder does not replace it.
+The site of The Colonel of Truth, the weekly program with Col. Conrad Reynolds and Will Huff.
 
 From this folder:
 

@@ -4,13 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#08090B">
-  <meta name="robots" content="noindex">
-  <meta name="description" content="The Colonel of Truth, the weekly program with Col. Conrad Reynolds. Design Concept — Unofficial Preview.">
+  <meta name="description" content="The Colonel of Truth, the weekly program with Col. Conrad Reynolds.">
   <title>Fort Truth. The Colonel of Truth</title>
   <meta property="og:title" content="Fort Truth. The Colonel of Truth">
-  <meta property="og:description" content="The Colonel of Truth, the weekly program with Col. Conrad Reynolds. Design Concept — Unofficial Preview.">
-  <meta property="og:url" content="https://thecoloneloftruth.github.io/forttruth/">
-  <meta property="og:image" content="https://thecoloneloftruth.github.io/forttruth/assets/og.jpg">
+  <meta property="og:description" content="The Colonel of Truth, the weekly program with Col. Conrad Reynolds.">
+  <meta property="og:url" content="https://forttruth.com/">
+  <meta property="og:image" content="https://forttruth.com/assets/og.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="media/conrad-1600.webp" as="image" type="image/webp" media="(min-width: 761px)">
@@ -46,8 +45,10 @@
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="hero-film" aria-hidden="true">
           <img class="hero-still" src="assets/hero-still.webp" alt="" width="1280" height="720" decoding="async">
+          <video class="hero-video" id="hero-video" muted loop playsinline autoplay preload="auto" poster="assets/hero-still.webp" tabindex="-1" disablepictureinpicture disableremoteplayback>
+            <source src="assets/hero-loop.mp4" type="video/mp4">
+          </video>
         </div>
-        <div class="hero-words" id="hero-words" aria-hidden="true"></div>
         <div class="hero-atmos" aria-hidden="true">
           <span class="atmos-beam"></span>
           <span class="atmos-dust"></span>
@@ -71,6 +72,9 @@
             <a class="btn btn-quiet" href="#archive">Explore Episodes</a>
           </div>
         </div>
+        <button class="film-toggle" id="film-toggle" type="button" aria-pressed="false" hidden>
+          <span class="film-dot" aria-hidden="true"></span><span class="film-label">Pause film</span>
+        </button>
         <span class="hero-cue" aria-hidden="true"></span>
       </section>
     </div>
@@ -345,7 +349,6 @@
     <a class="close-mark" href="#top"><img src="media/logo-mark-96.webp" srcset="media/logo-mark-96.webp 1x, media/logo-mark-192.webp 2x" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Fort Truth</span></a>
     <p class="close-credit">The program, the photographs, and the episode titles belong to The Colonel of Truth and its official channels.</p>
     <div class="close-legal">
-      <p class="close-disclaimer">Design Concept — Unofficial Preview</p>
       <p class="close-studio">Created and developed by <a href="https://www.yoenso.com" target="_blank" rel="noopener noreferrer">Yoenso</a></p>
     </div>
   </footer>

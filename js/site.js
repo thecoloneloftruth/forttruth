@@ -8,47 +8,78 @@
   var reduced = mqReduce.matches;
 
   /* ------------------------------------------------------------
-     Background: headlines that reveal themselves behind Conrad.
-     Words already on the site, one at a time, slow. Paused when the
-     hero is covered or the tab is hidden; one still word with
-     reduced motion.
+     Background film: autoplay, muted, looped, with an honest fallback.
+     If the browser refuses autoplay, the poster stays and the control
+     says "Play film". With reduced motion the film waits for a click.
      ------------------------------------------------------------ */
   var hero = document.querySelector(".hero");
-  var heroWords = document.getElementById("hero-words");
-  var HEADLINES = ["Truth", "Duped", "On the record", "Paper ballots", "Where lies come to die", "Elections"];
-  var headlineIndex = 0, headlineTimer = 0;
+  var video = document.getElementById("hero-video");
+  var toggle = document.getElementById("film-toggle");
+  var label = toggle ? toggle.querySelector(".film-label") : null;
+  var userPaused = false;
+  var heroVisible = true;
 
-  function showHeadline(text, red, still) {
-    if (!heroWords) return;
-    var old = heroWords.querySelector(".hw.is-on");
-    if (old) { old.classList.remove("is-on"); old.classList.add("is-off"); setTimeout(function () { old.remove(); }, 2200); }
-    var w = document.createElement("span");
-    w.className = "hw" + (red ? " hw-red" : "") + " hw-pos-" + (headlineIndex % 3);
-    w.textContent = text;
-    heroWords.appendChild(w);
-    if (still) { w.classList.add("is-on", "is-still"); return; }
-    requestAnimationFrame(function () { requestAnimationFrame(function () { w.classList.add("is-on"); }); });
+  function setToggle(state) {
+    if (!toggle) return;
+    toggle.hidden = false;
+    toggle.setAttribute("data-state", state);
+    toggle.setAttribute("aria-pressed", state === "playing" ? "false" : "true");
+    if (label) label.textContent = state === "playing" ? "Pause film" : "Play film";
   }
-  function headlineTick() {
-    headlineTimer = setTimeout(headlineTick, 7000);
-    if (reduced || document.hidden) return;
-    var wrap = document.querySelector(".hero-wrap");
-    if (wrap && window.scrollY > wrap.offsetHeight) return;
-    headlineIndex = (headlineIndex + 1) % HEADLINES.length;
-    showHeadline(HEADLINES[headlineIndex], headlineIndex % 3 === 1, false);
-  }
-  function startHeadlines() {
-    clearTimeout(headlineTimer);
-    if (!heroWords) return;
-    heroWords.replaceChildren();
-    headlineIndex = 0;
-    if (reduced) { showHeadline(HEADLINES[0], false, true); return; }
-    showHeadline(HEADLINES[0], false, false);
-    headlineTimer = setTimeout(headlineTick, 7000);
-  }
-  startHeadlines();
 
-  mqReduce.addEventListener && mqReduce.addEventListener("change", function (e) { reduced = e.matches; startHeadlines(); kick(); });
+  function tryPlay() {
+    if (!video) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    var p;
+    try { p = video.play(); } catch (e) { setToggle("blocked"); return; }
+    if (p && typeof p.then === "function") {
+      p.then(function () { setToggle("playing"); }).catch(function () {
+        hero.classList.remove("is-playing");
+        setToggle("blocked");
+      });
+    }
+  }
+
+  if (video && hero) {
+    video.setAttribute("muted", "");
+    video.muted = true;
+    video.addEventListener("playing", function () { hero.classList.add("is-playing"); setToggle("playing"); });
+    video.addEventListener("pause", function () {
+      if (userPaused) { hero.classList.remove("is-playing"); setToggle("paused"); }
+    });
+    video.addEventListener("error", function () { hero.classList.remove("is-playing"); setToggle("blocked"); }, true);
+    var source = video.querySelector("source");
+    if (source) source.addEventListener("error", function () { hero.classList.remove("is-playing"); setToggle("blocked"); });
+
+    if (reduced) {
+      video.removeAttribute("autoplay");
+      video.pause();
+      userPaused = true;
+      setToggle("paused");
+    } else {
+      if (video.readyState >= 2) tryPlay();
+      else video.addEventListener("canplay", function once() { video.removeEventListener("canplay", once); if (!userPaused) tryPlay(); });
+      tryPlay();
+    }
+
+    toggle.addEventListener("click", function () {
+      if (video.paused) { userPaused = false; tryPlay(); }
+      else { userPaused = true; video.pause(); }
+    });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) video.pause();
+      else if (!userPaused && heroVisible) tryPlay();
+    });
+
+    mqReduce.addEventListener && mqReduce.addEventListener("change", function (e) {
+      reduced = e.matches;
+      if (reduced) { userPaused = true; video.pause(); }
+      else { userPaused = false; tryPlay(); }
+      kick();
+    });
+  }
 
   /* The Duped title never reaches the cover: shrink it to the room it has. */
   var bookWord = document.querySelector(".book-word");
@@ -136,6 +167,17 @@
       setVar(hero, "--mx", mx); setVar(hero, "--my", my);
       if (Math.abs(tmx - mx) > 0.002 || Math.abs(tmy - my) > 0.002) kick();
     }
+    var heroRect = hero ? hero.getBoundingClientRect() : null;
+    var heroIsVisible = !!heroRect && heroRect.bottom > 0 && y < (heroWrap ? heroWrap.offsetHeight : vh);
+    // the poster is covered once the next scene reaches the top
+    var firstCard = document.getElementById("book");
+    if (firstCard) heroIsVisible = heroIsVisible && firstCard.getBoundingClientRect().top > 0;
+    if (video && heroIsVisible !== heroVisible) {
+      heroVisible = heroIsVisible;
+      if (!heroVisible) video.pause();
+      else if (!userPaused && !document.hidden) tryPlay();
+    }
+
     body.classList.toggle("past-hero", y > vh * 0.6);
 
     // pinned voice scene: progress through its sticky run
@@ -247,6 +289,7 @@
       f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       f.allowFullscreen = true;
       player.replaceChildren(f);
+      if (video && !video.paused) { userPaused = true; video.pause(); }
     });
   }
 
